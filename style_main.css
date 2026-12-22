@@ -67,16 +67,69 @@ body {
     align-items: center;
     justify-content: center;
     transition: transform 0.3s, background-color 0.3s;
+    position: relative;
 }
 
 .social-link:hover {
     transform: translateY(-5px);
     background-color: var(--text-secondary);
+    z-index: 10;
+}
+
+.social-link:focus,
+.social-link:focus-visible {
+    z-index: 10;
 }
 
 .social-link-img:hover {
     -webkit-filter: invert(1);
     filter: invert(1);
+}
+
+/* Ad disclosure (affiliate link) badge & tooltip */
+.ad-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent);
+    color: var(--dark-bg);
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 10px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.ad-tooltip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 220px;
+    padding: 8px 12px;
+    background-color: var(--dark-surface);
+    border: 1px solid var(--text-secondary);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 7;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.social-link:hover .ad-tooltip,
+.social-link:focus .ad-tooltip,
+.social-link:focus-visible .ad-tooltip {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* .social-link svg {
